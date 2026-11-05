@@ -1,11 +1,15 @@
 name: No Animal Violence Check
 on: [pull_request]
+
+permissions:
+  contents: read
+
 jobs:
   nav-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: Open-Paws/no-animal-violence-action@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: Open-Paws/no-animal-violence-action@6c4fca3cf2dd3fa58d3cad34040e3391484ffb56  # v1
         with:
           fail_on_error: true
           fail_on_warning: false
